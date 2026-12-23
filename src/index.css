@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  [data-theme="terang"] {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Lora", ui-serif, Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --rune-bg: #F3F5F4;
+    --rune-bg-gradient: none;
+    --rune-sidebar: #FFFFFF;
+    --rune-surface: #FFFFFF;
+    --rune-surface-alt: #EDF1F0;
+    --rune-header: #FFFFFF;
+    --rune-input: #F0F3F2;
+    --rune-border: rgba(15, 28, 28, 0.09);
+    --rune-border-strong: rgba(15, 28, 28, 0.16);
+    --rune-text: #142020;
+    --rune-text-muted: #526363;
+    --rune-text-subtle: #6F8080;
+    --rune-accent: #0F6B66;
+    --rune-accent-hover: #0B5652;
+    --rune-accent-text: #FFFFFF;
+    --rune-accent-soft: rgba(15, 107, 102, 0.11);
+    --rune-bubble-user: #DDF2EE;
+    --rune-bubble-user-text: #102A28;
+    --rune-bubble-user-action: #2D625C;
+    --rune-bubble-user-border: rgba(15, 107, 102, 0.14);
+    --rune-bubble-ai: #FFFFFF;
+    --rune-bubble-ai-text: #182323;
+    --rune-bubble-ai-action: #765434;
+    --rune-bubble-ai-border: rgba(15, 28, 28, 0.08);
+    --rune-scrim: rgba(243, 245, 244, 0.72);
+    --rune-scrim-photo: rgba(14, 22, 24, 0.42);
+    --rune-divider-bg: rgba(255, 255, 255, 0.9);
+    --rune-divider-text: #465858;
+    --rune-hover: rgba(15, 28, 28, 0.045);
+    --rune-active: rgba(15, 107, 102, 0.09);
+    --rune-danger: #B42318;
+    --rune-danger-soft: rgba(180, 35, 24, 0.1);
+    --rune-warn: #8A4B08;
+    --rune-warn-soft: rgba(181, 107, 18, 0.12);
+    --rune-shadow: 0 8px 28px rgba(15, 28, 28, 0.08);
+    --rune-backdrop: none;
+    --rune-specular: none;
+  }
+
+  [data-theme="gelap"] {
+    --rune-bg: #0E1318;
+    --rune-bg-gradient: none;
+    --rune-sidebar: #131A21;
+    --rune-surface: #18212A;
+    --rune-surface-alt: #1F2A35;
+    --rune-header: #131A21;
+    --rune-input: #1E2832;
+    --rune-border: rgba(226, 236, 245, 0.09);
+    --rune-border-strong: rgba(226, 236, 245, 0.16);
+    --rune-text: #E9EFF4;
+    --rune-text-muted: #9BAAB8;
+    --rune-text-subtle: #788896;
+    --rune-accent: #38B2A2;
+    --rune-accent-hover: #2E9B8D;
+    --rune-accent-text: #07221F;
+    --rune-accent-soft: rgba(56, 178, 162, 0.16);
+    --rune-bubble-user: #14443F;
+    --rune-bubble-user-text: #EBF7F5;
+    --rune-bubble-user-action: #A7DDD4;
+    --rune-bubble-user-border: rgba(56, 178, 162, 0.22);
+    --rune-bubble-ai: #1C2630;
+    --rune-bubble-ai-text: #EAF0F6;
+    --rune-bubble-ai-action: #DFB984;
+    --rune-bubble-ai-border: rgba(226, 236, 245, 0.09);
+    --rune-scrim: rgba(11, 16, 21, 0.68);
+    --rune-scrim-photo: rgba(8, 12, 16, 0.64);
+    --rune-divider-bg: rgba(24, 33, 42, 0.88);
+    --rune-divider-text: #B6C3CE;
+    --rune-hover: rgba(226, 236, 245, 0.06);
+    --rune-active: rgba(56, 178, 162, 0.14);
+    --rune-danger: #F97066;
+    --rune-danger-soft: rgba(249, 112, 102, 0.14);
+    --rune-warn: #F7C272;
+    --rune-warn-soft: rgba(247, 194, 114, 0.14);
+    --rune-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --rune-backdrop: none;
+    --rune-specular: none;
+  }
+
+  [data-theme="biru"] {
+    --rune-bg: #0A1526;
+    --rune-bg-gradient: linear-gradient(180deg, #0D1C33 0%, #091322 100%);
+    --rune-sidebar: #0F1F36;
+    --rune-surface: #132844;
+    --rune-surface-alt: #1A3457;
+    --rune-header: #0E1D33;
+    --rune-input: #172F4F;
+    --rune-border: rgba(180, 212, 255, 0.12);
+    --rune-border-strong: rgba(180, 212, 255, 0.22);
+    --rune-text: #ECF3FC;
+    --rune-text-muted: #9CB6D6;
+    --rune-text-subtle: #7895B8;
+    --rune-accent: #54A6F8;
+    --rune-accent-hover: #3C94EE;
+    --rune-accent-text: #061A31;
+    --rune-accent-soft: rgba(84, 166, 248, 0.18);
+    --rune-bubble-user: #1C4775;
+    --rune-bubble-user-text: #F0F7FF;
+    --rune-bubble-user-action: #B8D9FF;
+    --rune-bubble-user-border: rgba(130, 190, 255, 0.26);
+    --rune-bubble-ai: #152B49;
+    --rune-bubble-ai-text: #EAF2FC;
+    --rune-bubble-ai-action: #A7CBFF;
+    --rune-bubble-ai-border: rgba(180, 212, 255, 0.14);
+    --rune-scrim: rgba(9, 19, 34, 0.65);
+    --rune-scrim-photo: rgba(7, 15, 29, 0.62);
+    --rune-divider-bg: rgba(18, 38, 66, 0.9);
+    --rune-divider-text: #BED4F0;
+    --rune-hover: rgba(180, 212, 255, 0.08);
+    --rune-active: rgba(84, 166, 248, 0.18);
+    --rune-danger: #FF8A80;
+    --rune-danger-soft: rgba(255, 138, 128, 0.15);
+    --rune-warn: #FFD28A;
+    --rune-warn-soft: rgba(255, 210, 138, 0.15);
+    --rune-shadow: 0 14px 34px rgba(2, 8, 20, 0.48);
+    --rune-backdrop: none;
+    --rune-specular: none;
+  }
+
+  [data-theme="glass"] {
+    --rune-bg: #112030;
+    --rune-bg-gradient:
+      radial-gradient(circle at 14% 18%, rgba(69, 148, 168, 0.48), transparent 46%),
+      radial-gradient(circle at 86% 12%, rgba(92, 118, 178, 0.44), transparent 44%),
+      radial-gradient(circle at 72% 84%, rgba(162, 122, 144, 0.34), transparent 48%),
+      radial-gradient(circle at 22% 86%, rgba(46, 108, 126, 0.42), transparent 50%),
+      linear-gradient(145deg, #0D1B2A 0%, #15283B 50%, #1C2538 100%);
+    --rune-sidebar: rgba(18, 32, 48, 0.56);
+    --rune-surface: rgba(255, 255, 255, 0.11);
+    --rune-surface-alt: rgba(255, 255, 255, 0.15);
+    --rune-header: rgba(18, 32, 48, 0.62);
+    --rune-input: rgba(14, 24, 38, 0.48);
+    --rune-border: rgba(255, 255, 255, 0.22);
+    --rune-border-strong: rgba(255, 255, 255, 0.36);
+    --rune-text: #F7FAFC;
+    --rune-text-muted: #D1DDE8;
+    --rune-text-subtle: #AEBFD0;
+    --rune-accent: #74D8D2;
+    --rune-accent-hover: #8CE2DC;
+    --rune-accent-text: #0A252B;
+    --rune-accent-soft: rgba(116, 216, 210, 0.22);
+    --rune-bubble-user: rgba(34, 106, 116, 0.72);
+    --rune-bubble-user-text: #F5FCFC;
+    --rune-bubble-user-action: #C2F2ED;
+    --rune-bubble-user-border: rgba(186, 242, 238, 0.34);
+    --rune-bubble-ai: rgba(18, 29, 44, 0.68);
+    --rune-bubble-ai-text: #F4F8FC;
+    --rune-bubble-ai-action: #F2D7A8;
+    --rune-bubble-ai-border: rgba(255, 255, 255, 0.24);
+    --rune-scrim: rgba(12, 22, 34, 0.36);
+    --rune-scrim-photo: rgba(10, 18, 28, 0.56);
+    --rune-divider-bg: rgba(18, 32, 48, 0.68);
+    --rune-divider-text: #E6EFF7;
+    --rune-hover: rgba(255, 255, 255, 0.11);
+    --rune-active: rgba(255, 255, 255, 0.18);
+    --rune-danger: #FF9990;
+    --rune-danger-soft: rgba(255, 130, 120, 0.2);
+    --rune-warn: #FCD58E;
+    --rune-warn-soft: rgba(252, 213, 142, 0.18);
+    --rune-shadow: 0 14px 40px rgba(4, 10, 20, 0.4);
+    --rune-backdrop: blur(12px);
+    --rune-specular: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+
+  [data-font-size="kecil"] {
+    --rune-msg-size: 0.84375rem;
+    --rune-msg-leading: 1.5;
+  }
+
+  [data-font-size="sedang"] {
+    --rune-msg-size: 0.9375rem;
+    --rune-msg-leading: 1.56;
+  }
+
+  [data-font-size="besar"] {
+    --rune-msg-size: 1.0625rem;
+    --rune-msg-leading: 1.62;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--rune-bg);
+    background-image: var(--rune-bg-gradient);
+    background-attachment: fixed;
+    color: var(--rune-text);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.rune-panel {
+  background: var(--rune-surface);
+  border: 1px solid var(--rune-border);
+  box-shadow: var(--rune-specular);
+}
+
+.rune-divide > * + * {
+  border-top: 1px solid var(--rune-border);
+}
+
+.rune-sidebar {
+  background: var(--rune-sidebar);
+  backdrop-filter: var(--rune-backdrop);
+  -webkit-backdrop-filter: var(--rune-backdrop);
+  box-shadow: var(--rune-specular);
+}
+
+.rune-header {
+  background: var(--rune-header);
+  backdrop-filter: var(--rune-backdrop);
+  -webkit-backdrop-filter: var(--rune-backdrop);
+  box-shadow: var(--rune-specular);
+}
+
+.rune-bubble-user {
+  background: var(--rune-bubble-user);
+  color: var(--rune-bubble-user-text);
+  border: 1px solid var(--rune-bubble-user-border);
+  box-shadow: var(--rune-specular), 0 2px 10px rgba(0, 0, 0, 0.08);
+  font-size: var(--rune-msg-size);
+  line-height: var(--rune-msg-leading);
+}
+
+.rune-bubble-ai {
+  background: var(--rune-bubble-ai);
+  color: var(--rune-bubble-ai-text);
+  border: 1px solid var(--rune-bubble-ai-border);
+  box-shadow: var(--rune-specular), 0 2px 10px rgba(0, 0, 0, 0.08);
+  font-size: var(--rune-msg-size);
+  line-height: var(--rune-msg-leading);
+}
+
+[data-theme="glass"] .rune-bubble-user,
+[data-theme="glass"] .rune-bubble-ai,
+[data-theme="glass"] .rune-panel,
+[data-theme="glass"] .rune-popover {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rune-popover {
+  background: var(--rune-surface);
+  border: 1px solid var(--rune-border-strong);
+  box-shadow: var(--rune-specular), var(--rune-shadow);
+}
+
+[data-theme="glass"] .rune-popover {
+  background: rgba(18, 30, 46, 0.88);
+}
+
+.rune-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.rune-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rune-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--rune-border-strong);
+  border-radius: 999px;
+}
+
+.rune-action-font {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes runePulseDot {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.rune-typing-dot {
+  animation: runePulseDot 1.2s infinite ease-in-out;
+}
+.rune-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.rune-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Rune",
+  "description": "Aplikasi roleplay karakter pribadi berbahasa Indonesia dengan penyimpanan lokal, tema Liquid Glass, dan koneksi AI kompatibel OpenAI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
